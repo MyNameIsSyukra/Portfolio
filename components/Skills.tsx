@@ -4,8 +4,8 @@ import Section from "./Section";
 
 export default function Skills() {
   return (
-    <Section id="skills" eyebrow="Skills & background" title="What I work with">
-      <div className="skills">
+    <Section id="skills" eyebrow="What I work with" title="Tech" accent="Stack" intro="Swift and SwiftUI on the device, Go and Node.js on the server.">
+      <div className="skills reveal-group">
         {skills.map((s) => (
           <div key={s.group} className="card">
             <h3>{s.group}</h3>
@@ -16,7 +16,7 @@ export default function Skills() {
         ))}
       </div>
 
-      <div className="bg-grid">
+      <div className="bg-grid reveal-group">
         <div className="card">
           <h3>Education</h3>
           <p className="strong">{education.school}</p>
@@ -40,8 +40,8 @@ export default function Skills() {
         </div>
       </div>
 
-      <h3 className="sub-title">Leadership & organizations</h3>
-      <div className="orgs">
+      <h3 className="sub-title reveal">Leadership & organizations</h3>
+      <div className="orgs reveal-group">
         {organizations.map((o) => (
           <div key={o.role + o.org} className="card">
             <p className="period">{o.period}</p>

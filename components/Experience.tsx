@@ -3,8 +3,8 @@ import Section from "./Section";
 
 export default function Experience() {
   return (
-    <Section id="experience" eyebrow="Experience" title="Where I've worked">
-      <ol className="timeline">
+    <Section id="experience" eyebrow="Where I've worked" title="Work" accent="Experience" intro="iOS at Apple Developer Academy, backend at a hospital, and the internships before that.">
+      <ol className="timeline reveal-group">
         {experience.map((e) => (
           <li key={e.role + e.org} className="timeline-item">
             <div className="timeline-head">

@@ -4,6 +4,9 @@ export const profile = {
   name: "Syukra Wahyu Ramadhan",
   shortName: "Syukra",
   role: "Software Engineer · iOS & Backend",
+  // The positioning line. It is repeated in the hero, section intros and footer.
+  tagline: "I build iOS apps in Swift, and the backends that keep them running.",
+  kicker: "iOS Engineer at Apple Developer Academy @ BINUS",
   bio: "Backend developer (Go, Node.js) who is now also building iOS apps with Swift. I enjoy tinkering and trying new things.",
   summary:
     "Informatics Engineering graduate from Institut Teknologi Sepuluh Nopember (ITS) with hands-on experience designing scalable APIs in Golang and JavaScript, and building intuitive mobile experiences with Swift and SwiftUI. I care about software that is reliable, secure, and maintainable.",
@@ -21,7 +24,6 @@ export const stats = [
   { value: "40+", label: "REST API services built for a hospital platform" },
   { value: "6+", label: "iOS apps shipped at Apple Developer Academy" },
   { value: "10+", label: "legacy backend features re-engineered" },
-  { value: "Top 50", label: "of 588 capstone projects at Bangkit 2024" },
 ];
 
 export type Experience = {
@@ -90,7 +92,9 @@ export type Project = {
   year: string;
   kind: string;
   role: string;
-  image: string;
+  image?: string;
+  slug?: string; // has a case study at /work/<slug>
+  links?: { label: string; href: string }[];
   description: string;
   highlights: string[];
   tags: string[];
@@ -99,7 +103,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    name: "Stride",
+    year: "2026",
+    kind: "iOS",
+    role: "iOS Developer",
+    slug: "stride",
+    image: "/images/stride.jpg",
+    description:
+      "A group motorcycle ride app: every rider live on one map, off-route alerts, and a group call that keeps working without cellular signal.",
+    highlights: [
+      "Live on the App Store, field-tested on a real group ride from BSD to Anyer.",
+    ],
+    tags: ["SwiftUI", "MapKit", "Core Location", "Wi-Fi Aware", "ActivityKit"],
+    badge: "Top 49 · App Store",
+    links: [{ label: "App Store", href: "https://apps.apple.com/id/app/stride-touring-app/id6835531980" }],
+  },
+  {
     name: "Meander",
+    slug: "meander",
     year: "2026",
     kind: "iOS + Backend",
     role: "iOS & Backend Developer",
@@ -154,17 +175,6 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "FastAPI", "Cloud Run", "GCP"],
     badge: "Top 50 / 588 Capstone",
-  },
-  {
-    name: "Takeshi Maze",
-    year: "2023",
-    kind: "Game",
-    role: "Developer",
-    image: "/images/takeshi.jpg",
-    description:
-      "A maze game inspired by Takeshi's Castle, built by a team of three, with ghosts that chase the player using A* search.",
-    highlights: [],
-    tags: ["Python", "Pygame", "A* Search"],
   },
   {
     name: "Brick Breaker",
